@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+body{
+  background: linear-gradient(135deg,#5a0f2e,#ffb6c1,#f5e6d3);
+  color:#333;
+  overflow-x:hidden;
+}
+section{min-height:100vh;padding:60px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+
+h1,h2{color:#7a003c;margin-bottom:15px}
+p{max-width:700px;line-height:1.6;margin-bottom:10px}
+
+/* Landing */
+#landing{
+  background:rgba(0,0,0,0.3);
+  color:white;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  animation:fadeIn 1s ease forwards;
+}
+
+.buttons{
+  margin-top:20px;
+  position:relative;
+  height:80px;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:30px;
+  margin:5px;
+  cursor:pointer;
+  font-size:16px;
+  transition:.3s;
+}
+
+#yesBtn{
+  background:#c2185b;
+  color:white;
+}
+
+#sureBtn{
+  background:#f8bbd0;
+}
+
+button:hover{transform:scale(1.1)}
+
+/* Couple Photo */
+.couple-photo{
+  width:260px;
+  max-width:80%;
+  border-radius:20px;
+  margin:20px 0;
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Floating Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  top:-10px;
+  width:8px;
+  height:14px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* Surprise */
+#surprise{
+  background:#fff0f5;
+  display:none;
+}
+
+.reveal{
+  display:block !important;
+  animation:fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.footer{
+  margin-top:20px;
+  font-size:14px;
+  opacity:.7;
+}
+
+.ending{
+  margin-top:25px;
+  font-size:20px;
+  font-weight:bold;
+  color:#c2185b;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.popup-box{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  max-width:300px;
+  animation:fadeIn .5s ease forwards;
+}
+
+.popup-box h3{
+  margin-bottom:15px;
+  color:#c2185b;
+}
+
+.popup-box button{
+  background:#c2185b;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKSOUND -->
+<audio id="bgMusic" loop>
+  <source src="terbuang_dalam_waktu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Landing Question -->
+<section id="landing">
+  <div class="card">
+    <h1>Will You Be My Valentine? ❤️</h1>
+    <p>Aku bikin ini dibantu AI hehhee, tapi semua pesannya tetap dari hati aku. Inii khusus buat kamuu sayangg. Siap masuk ke dunia kecil kita?</p>
+    <div class="buttons">
+      <button id="yesBtn">YES 💌</button>
+      <button id="sureBtn">ARE YOU SURE? 🤔</button>
+    </div>
+  </div>
+</section>
+
+<!-- Photo Section -->
+<section>
+  <h2>🤍</h2>
+  <img src="foto_kita.jpg" alt="Foto Kita" class="couple-photo">
+  <p>Salah satu foto ini selalu bikin aku senyum sendiri tiap ngeliatnyaa.</p>
+</section>
+
+<!-- Opening Message -->
+<section>
+  <h2>Pesan buat abang Fadhill</h2>
+  <p>
+    helloo cintakuu, happy valentine's dayy sayangg, aku harapp kamu akan selalu merasa dicintai dan disayang akuu.
+    Walau aku ngerasa belum bisa jadi yang paling sempurna buat kamuu, tapi semua rasa sayang aku selalu tulus buat kamu.
+  </p>
+  <p>
+    Website kecil ini cuma cara sederhana aku bilang makasiii ke kamuu karena kamu selalu bikin hari-hari aku jadi lebih happyy.
+  </p>
+</section>
+
+<!-- Story Section -->
+<section>
+  <h2>Cerita Kita</h2>
+  <p>
+    Dari awal kenal di paskib aku nebeng kamu, ngobrolnya yang masih canggung, sampai sekarang jadi orang pertama yang pengen aku ceritain apa pun ke kamuu.
+  </p>
+  <p>
+    Kita mungkin engga selalu ketawa, engga selalu 1 pikiran, engga selalu bareng bareng, tapi dengan waktu yang mungkin baru sebentar kita lewati, semoga kita akan terus sama sama selamanyaa yaa sayangg, itu haruss hehhee
+  </p>
+</section>
+
+<!-- Little Moments -->
+<section>
+  <h2>Moments yang Aku Suka</h2>
+
+  <div class="card" style="margin:10px 0; max-width:700px;">
+    Momen saat kita ngelakuin semua hal berdua.
+  </div>
+
+  <div class="card" style="margin:10px 0; max-width:700px;">
+    Video call tiap malem padahal kalo cerita lewat chatt HAHAHHA.
+  </div>
+
+  <div class="card" style="margin:10px 0; max-width:700px;">
+    Kamu perhatiin hal hal kecil yang bisa buat aku tambah klepek klepek, akuuu sukakkk.
+  </div>
+
+  <div class="card" style="margin:10px 0; max-width:700px;">
+    Ekspresi kamu waktu lagi excited cerita tentangg update kehidupanmuu.
+  </div>
+
+</section>
+
+<!-- Surprise Section -->
+<section id="surprise">
+  <h2>Surprise untukmuu🎁</h2>
+  <p>
+    Aku ga akan bosen buat bilang ini ke kamuu, makasii banyakk yaa sudah hadir di hidup aku. Semoga kita bisa terus bareng, saling menjaga, saling support, dan pelan-pelan wujudin hal baik buat masa depan kitaa.
+  </p>
+  <p>
+    Kalau suatu hari kita lagi capek atau ada masalah, semoga kita tetap ingat kalau alasan kita bertahan itu karena saling sayang. Sehat selaluu cintakuu, aku mauu kita sama sama teruss.
+  </p>
+  <p><strong>Aku bahagia banget punya kamuuu. 🤍</strong></p>
+  <div class="ending">Aku pilih kamu, kemarin, hari ini, besok, dan seterusnya... I LOVE YOUU THE MOSTT BABEEE</div>
+</section>
+
+<!-- POPUP -->
+<div class="popup" id="lovePopup">
+  <div class="popup-box">
+    <h3>Yeayy 🤍</h3>
+    <p>Makasii yaa sudah jadi valentine aku lagii tahun inii.</p>
+    <button onclick="closePopup()">Lanjutkan</button>
+  </div>
+</div>
+
+<script>
+const sureBtn = document.getElementById("sureBtn");
+const yesBtn = document.getElementById("yesBtn");
+const landing = document.getElementById("landing");
+const surprise = document.getElementById("surprise");
+const bgMusic = document.getElementById("bgMusic");
+const popup = document.getElementById("lovePopup");
+
+/* Tombol ARE YOU SURE makin susah diklik */
+sureBtn.addEventListener("mouseover", () => {
+  sureBtn.style.position = "absolute";
+  sureBtn.style.left = Math.random() * 250 + "px";
+  sureBtn.style.top = Math.random() * 80 + "px";
+});
+
+/* Hati beterbangan */
+function spawnHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (3 + Math.random()*2) + "s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(spawnHeart,800);
+
+/* Confetti saat YES diklik */
+function confettiBurst(){
+  for(let i=0;i<40;i++){
+    const conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random()*100 + "vw";
+    conf.style.animationDuration = (2 + Math.random()*2) + "s";
+    conf.style.background = `hsl(${Math.random()*360},70%,60%)`;
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),4000);
+  }
+}
+
+function showPopup(){
+  popup.style.display = "flex";
+}
+
+function closePopup(){
+  popup.style.display = "none";
+}
+
+/* Masuk website */
+yesBtn.addEventListener("click", () => {
+  bgMusic.play().catch(()=>{});
+  confettiBurst();
+  showPopup();
+  landing.style.display = "none";
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+/* Musik jalan saat klik pertama */
+document.body.addEventListener("click", () => {
+  bgMusic.play().catch(()=>{});
+},{ once:true });
+
+/* Surprise muncul saat scroll akhir */
+window.addEventListener("scroll", () => {
+  const scrollPos = window.innerHeight + window.scrollY;
+  const pageHeight = document.body.offsetHeight;
+  if(scrollPos >= pageHeight - 50){
+    surprise.classList.add("reveal");
+  }
+});
+</script>
+
+</body>
+</html>
